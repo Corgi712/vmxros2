@@ -1,0 +1,57 @@
+# config/nodes_params.yaml
+
+chassis_node:
+  ros__parameters:
+    titan:
+      can_id: 42
+      motor_freq: 15600
+      pid_type: 0
+      dist_per_tick_mm: 0.21371378
+    chassis:
+      front_left_motor_port: 2
+      front_right_motor_port: 0
+      rear_left_motor_port: 3
+      rear_right_motor_port: 1
+      # Legacy aliases kept for older launch overrides; four-channel ports above are used by default.
+      wheel_base_mm: 290.0
+      max_linear_speed_mmps: 500.0
+      enable_titan: true
+      enable_servo: false
+      invert_front_left: false
+      invert_front_right: true
+      invert_rear_left: false
+      invert_rear_right: true
+      invert_left: false
+      invert_right: false
+      cmd_timeout_sec: 1.5
+      encoder_rate_hz: 50.0
+      enable_odom: true
+    topics:
+      odom: "/odom"
+    servo:
+      port: 4
+      min_deg: 0
+      max_deg: 180
+    frames:
+      odom: "odom"
+      base: "base_link"
+
+sensors_node:
+  ros__parameters:
+    ultrasonic:
+      ping: 8
+      echo: 9
+    bno055:
+      i2c_bus: 21
+      address: 0x28
+    sensors:
+      rate_hz: 50.0
+      enable_bno055: false
+      bno055_force_init: false
+      enable_ultrasonic: false
+      use_vmx_hal: true
+    topics:
+      imu: "/imu/data"
+      ultrasonic: "/ultrasonic_distance"
+    frames:
+      base: "base_link"
